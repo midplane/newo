@@ -174,3 +174,4 @@ footer.bar { padding-left: 0; padding-right: 0; width: calc(100% - 48px); max-wi
 @media (max-width: 560px) {
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+footer.bar nav { flex-wrap: wrap; row-gap: 8px; column-gap: 20px; }
