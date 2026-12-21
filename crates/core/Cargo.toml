@@ -1,0 +1,15 @@
+[package]
+name = "newo-core"
+description = "The newo runtime: household members, accounts, balances and their rules, stored in SQLite."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+chrono.workspace = true
+dirs = "5"
+rusqlite = { version = "0.32", features = ["backup", "bundled"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"

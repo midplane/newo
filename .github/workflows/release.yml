@@ -1,0 +1,61 @@
+# On a version tag: build newo.app and the newo command, attach them in one zip to a GitHub
+# release, and point the Homebrew cask in midplane/homebrew-tap at it. The app is signed ad hoc.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Check the tag against Cargo.toml
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n 1)
+          [ "v$version" = "$GITHUB_REF_NAME" ] || { echo "Tag $GITHUB_REF_NAME, but Cargo.toml says $version."; exit 1; }
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - name: Build
+        run: |
+          rev=$(sed -n 's/^rune = .*rev = "\([0-9a-f]*\)".*/\1/p' Cargo.toml)
+          cargo install --locked --git https://github.com/anomalyco/rune --rev "$rev" --root target/rune-cli rune-cli
+          target/rune-cli/bin/rune bundle --package newo-desktop --sign-identity -
+          cargo build --locked --release -p newo-cli
+          codesign --force --sign - target/release/newo
+          mkdir -p target/release-stage
+          cp -R target/bundle/newo.app target/release-stage/
+          cp target/release/newo target/release-stage/
+          ditto -c -k target/release-stage "target/newo-$VERSION-arm64.zip"
+          echo "SHA256=$(shasum -a 256 "target/newo-$VERSION-arm64.zip" | cut -d ' ' -f 1)" >> "$GITHUB_ENV"
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes=$(awk -v v="## $VERSION" '$0 == v { on = 1; next } /^## / { on = 0 } on' CHANGELOG.md)
+          gh release create "$GITHUB_REF_NAME" "target/newo-$VERSION-arm64.zip" --title "newo $VERSION" \
+            --notes "$notes"$'\n\n'"Install with \`brew install --cask midplane/tap/newo\`. See the README for the first start."
+
+      - name: Update the Homebrew cask
+        env:
+          TAP_TOKEN: ${{ secrets.TAP_TOKEN }}
+        run: |
+          if [ -z "$TAP_TOKEN" ]; then
+            echo "::warning::No TAP_TOKEN secret: set version \"$VERSION\" and sha256 \"$SHA256\" in Casks/newo.rb by hand."
+            exit 0
+          fi
+          git clone --depth 1 "https://x-access-token:$TAP_TOKEN@github.com/midplane/homebrew-tap.git" tap
+          cd tap
+          sed -i '' -e "s/^  version \".*\"/  version \"$VERSION\"/" -e "s/^  sha256 \".*\"/  sha256 \"$SHA256\"/" Casks/newo.rb
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update newo to $VERSION"
+          git push

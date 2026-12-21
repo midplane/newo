@@ -1,0 +1,30 @@
+name: Read a new statement
+description: Ask newo to import the statements of a provider that it cannot read yet.
+labels: [provider]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Caution:** Do not attach a real statement or a part of one. Statements contain your PAN,
+        your address and your holdings. Describe the layout with made-up values.
+  - type: input
+    id: provider
+    attributes:
+      label: Provider
+      description: For example CAMS, KFintech, NSDL, or a bank.
+    validations:
+      required: true
+  - type: textarea
+    id: get
+    attributes:
+      label: How to get the statement
+      description: Where you download it or who emails it, how often, and what its password is (the rule, not the value).
+    validations:
+      required: true
+  - type: textarea
+    id: layout
+    attributes:
+      label: Layout
+      description: The sections, the columns of the holdings, and where the totals are. Use made-up values.
+    validations:
+      required: true

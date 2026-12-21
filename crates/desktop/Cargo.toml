@@ -1,0 +1,21 @@
+[package]
+name = "newo-desktop"
+description = "The newo desktop app."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+newo-core.workspace = true
+chrono.workspace = true
+rune.workspace = true
+rune-kit.workspace = true
+
+# `./install.sh` packs the Mac app with these.
+[package.metadata.rune.bundle]
+name = "newo"
+id = "dev.newo.desktop"
+icon = "assets/icon.icns"
+category = "public.app-category.finance"
+formats = ["app"]

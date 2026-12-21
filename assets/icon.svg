@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- newo: a rangoli dot grid on peacock teal. The 824-point tile on a 1024 canvas is macOS's icon grid. -->
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="#0B6E70"/>
+  <g fill="#F3F6F5">
+    <circle cx="707" cy="317" r="47"/>
+    <circle cx="577" cy="447" r="47"/>
+    <circle cx="707" cy="447" r="47"/>
+    <circle cx="447" cy="577" r="47"/>
+    <circle cx="577" cy="577" r="47"/>
+    <circle cx="707" cy="577" r="47"/>
+    <circle cx="317" cy="707" r="47"/>
+    <circle cx="447" cy="707" r="47"/>
+    <circle cx="577" cy="707" r="47"/>
+    <circle cx="707" cy="707" r="47"/>
+  </g>
+</svg>
