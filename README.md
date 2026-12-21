@@ -46,6 +46,24 @@ made-up household before you add your own, push `o`.
 
 The screenshots show a sample household. The names and amounts are not real.
 
+## Light on your Mac
+
+newo is a native app. It is written in Rust on [Rune](https://github.com/anomalyco/rune) and draws
+with Metal. It does not contain a browser engine.
+
+| Measure | newo 0.2.0 |
+| --- | --- |
+| Download (the app and the `newo` command) | 25 MB |
+| The app on disk | 54 MB. The Electron apps on the same Mac use 591 to 872 MB. |
+| From launch to window | 120 ms |
+| Memory with the window open | 28 to 51 MB |
+| CPU when idle | 0.0% |
+| The `newo` command | 4 MB on disk. `newo summary` takes 10 ms and 9 MB of memory. |
+
+These values are from an Apple M4 with 16 GB of memory and macOS 27. The household has 15
+accounts, 280 balances and 5 policies. The launch time is the median of five launches, after the
+first launch. Memory is the footprint that Activity Monitor shows.
+
 ## Who should use newo
 
 - A household in India that wants to know its net worth and how it changes.
