@@ -62,6 +62,8 @@ output, and never decide what is valid.
     `Cargo.toml`, for Rune's bundler.
 - `crates/cli` (binary `newo`) — commands for people, scripts and agents; `--json` everywhere.
 - `.claude/skills/newo/SKILL.md` — how agents use the CLI. Keep it in step with the CLI.
+- `site/` — newo.money: one static page in the app's look, no build step and no tracking. Its
+  screenshots are copies of `assets/screenshots`.
 
 ## Running
 

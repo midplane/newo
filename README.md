@@ -5,6 +5,8 @@
 newo is a net worth tracker for a household in India. It records what the family owns and what it
 owes, for each account, over time. It then shows one number: the value of the household today.
 
+Website: [newo.money](https://newo.money)
+
 newo is a desktop app for macOS and a command line tool. The two use the same database on your
 computer. Your data does not go to a server. [PRIVACY.md](PRIVACY.md) tells where newo keeps
 each item.

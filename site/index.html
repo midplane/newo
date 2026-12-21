@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>newo · household net worth for India, on your Mac</title>
+<meta name="description" content="newo tracks what an Indian household owns and owes, account by account, over time. A native Mac app and a command line tool. Your data stays on your Mac.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111314" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/hind-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<meta property="og:title" content="newo">
+<meta property="og:description" content="Household net worth for India, on your Mac. Your data stays on your Mac.">
+<meta property="og:image" content="https://newo.money/img/social.png">
+<meta property="og:url" content="https://newo.money/">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+<header class="bar">
+  <a class="mark" href="/" aria-label="newo">
+    <img src="icon.svg" alt="" width="28" height="28">
+    <span>newo</span>
+  </a>
+  <nav>
+    <a href="#install">Install</a>
+    <a href="#privacy">Privacy</a>
+    <a href="https://github.com/midplane/newo">GitHub</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero">
+  <h1>Your household's net worth,<br>account by account, over time.</h1>
+  <p class="lede">newo keeps what your family owns and owes: bank accounts, FDs, PPF, EPF, NPS, funds,
+    shares, gold, property, loans and cards. Record a balance now and then, and see one number: what
+    the household is worth today.</p>
+  <div class="install-line">
+    <code id="brew">brew install --cask midplane/tap/newo</code>
+    <button type="button" class="copy" data-copy="brew">Copy</button>
+  </div>
+  <p class="small">Free and open source. For Macs with Apple silicon, macOS 13 or later.</p>
+</section>
+
+<figure class="shot hero-shot">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="img/home-dark.png">
+    <img src="img/home-light.png" alt="newo showing a household's accounts, with the net worth at the top" width="1800" height="1520">
+  </picture>
+  <figcaption>A made-up household. Push <kbd>o</kbd> in the app to look around it.</figcaption>
+</figure>
+
+<section class="features">
+  <div>
+    <h2>One number, many views</h2>
+    <p>Tabs add up the household by asset class, by liquidity, by person and by account type.
+      Net worth over time shows how the number changed.</p>
+  </div>
+  <div>
+    <h2>A ledger, not a spreadsheet</h2>
+    <p>A correction never erases the balance it replaces. Every change can be undone, and every
+      correction stays visible.</p>
+  </div>
+  <div>
+    <h2>Statements, checked</h2>
+    <p>Import the CDSL e-CAS. newo reads the PDF on your Mac, keeps it, and refuses an import that
+      does not agree with the statement's own totals.</p>
+  </div>
+  <div>
+    <h2>Insurance beside it</h2>
+    <p>Health, term life and motor policies, the cover of each person, and the renewals that are
+      due. Policies protect; they do not count in net worth.</p>
+  </div>
+  <div>
+    <h2>Fast with the keyboard</h2>
+    <p>Single keys move, record and switch views. <kbd>⌘K</kbd> finds anything. <kbd>?</kbd> shows
+      every key.</p>
+  </div>
+  <div>
+    <h2>A command line too</h2>
+    <p>The <code>newo</code> command reads and writes the same data, with <code>--json</code> for
+      scripts and AI agents.</p>
+  </div>
+</section>
+
+<section class="gallery">
+  <figure class="shot">
+    <a href="img/class-light.png" class="full">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="img/class-dark.png">
+      <img src="img/class-light.png" alt="The assets of the household by asset class" width="1800" height="1520" loading="lazy">
+    </picture>
+    </a>
+    <figcaption>By asset class</figcaption>
+  </figure>
+  <figure class="shot">
+    <a href="img/trend-light.png" class="full">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="img/trend-dark.png">
+      <img src="img/trend-light.png" alt="Net worth over 18 months" width="1800" height="1520" loading="lazy">
+    </picture>
+    </a>
+    <figcaption>Over time</figcaption>
+  </figure>
+  <figure class="shot">
+    <a href="img/cover-light.png" class="full">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="img/cover-dark.png">
+      <img src="img/cover-light.png" alt="Health, term life and motor policies, and each person's cover" width="1800" height="1520" loading="lazy">
+    </picture>
+    </a>
+    <figcaption>Insurance cover</figcaption>
+  </figure>
+</section>
+
+<section id="privacy" class="split">
+  <h2>Your data stays on your Mac</h2>
+  <div>
+    <p>newo has no server and no account. It makes no network calls, collects no analytics and
+      does not connect to your bank or broker.</p>
+    <p>Everything is in one SQLite file in your Library folder. Statement passwords stay in the
+      macOS keychain. newo backs up every day, can copy the backups to a second folder, and exports
+      everything as CSV whenever you want it.</p>
+    <p><a href="https://github.com/midplane/newo/blob/main/PRIVACY.md">Where newo keeps each item</a></p>
+  </div>
+</section>
+
+<section class="split">
+  <h2>Is it for you?</h2>
+  <div class="fit">
+    <div>
+      <h3>Yes, if you</h3>
+      <ul>
+        <li>want to know your household's net worth and how it changes</li>
+        <li>update balances once a month or a quarter, and use a spreadsheet for it now</li>
+        <li>want the data on your own computer</li>
+      </ul>
+    </div>
+    <div>
+      <h3>No, if you want</h3>
+      <ul>
+        <li>to track expenses or keep a budget</li>
+        <li>the gain on each investment</li>
+        <li>live prices or automatic bank sync</li>
+        <li>an app for Windows, Linux or a phone</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="install" class="split">
+  <h2>Install</h2>
+  <div>
+    <p>With <a href="https://brew.sh">Homebrew</a>. This also installs Poppler, which newo uses to
+      read statements.</p>
+    <div class="install-line">
+      <code id="brew2">brew install --cask midplane/tap/newo</code>
+      <button type="button" class="copy" data-copy="brew2">Copy</button>
+    </div>
+    <p>newo is not signed by Apple, so macOS stops it the first time:</p>
+    <ol>
+      <li>Open newo, then click <b>Done</b> on the warning.</li>
+      <li>Open <b>System Settings › Privacy &amp; Security</b>.</li>
+      <li>Click <b>Open Anyway</b> beside the message about newo.</li>
+    </ol>
+    <p>Do the same once for the <code>newo</code> command. To update, run
+      <code>brew upgrade --cask newo</code>.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="bar">
+  <span>© 2026 Nikhil Bafna · <a href="https://github.com/midplane/newo/blob/main/LICENSE">MIT License</a></span>
+  <nav>
+    <a href="https://github.com/midplane/newo">Source</a>
+    <a href="https://github.com/midplane/newo/blob/main/CHANGELOG.md">Changes</a>
+    <a href="https://github.com/midplane/newo/blob/main/SECURITY.md">Security</a>
+  </nav>
+</footer>
+
+<script src="copy.js"></script>
+</body>
+</html>
