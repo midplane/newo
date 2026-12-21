@@ -119,13 +119,6 @@ code, kbd {
 .features h2 { font-size: 22px; margin-bottom: 6px; }
 .features p { color: var(--muted); margin: 0; }
 
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-  padding-bottom: 96px;
-}
-
 .split {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
@@ -146,7 +139,7 @@ code, kbd {
 footer.bar { border-top: 1px solid var(--line); margin-top: 48px; color: var(--muted); font-size: 15px; height: auto; padding-top: 24px; padding-bottom: 32px; flex-wrap: wrap; }
 
 @media (max-width: 820px) {
-  .features, .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .split { grid-template-columns: minmax(0, 1fr); gap: 16px; }
 }
 
@@ -154,11 +147,10 @@ footer.bar { border-top: 1px solid var(--line); margin-top: 48px; color: var(--m
   body { font-size: 16px; }
   .bar nav { gap: 16px; }
   .hero { padding-top: 40px; }
-  .features, .gallery, .fit { grid-template-columns: minmax(0, 1fr); }
+  .features, .fit { grid-template-columns: minmax(0, 1fr); }
   .copy { min-width: 0; padding: 7px 10px 5px; }
   .install-line code { font-size: 13px; }
 }
-.full { display: block; }
 footer.bar { padding-left: 0; padding-right: 0; width: calc(100% - 48px); max-width: 992px; }
 
 .stats {

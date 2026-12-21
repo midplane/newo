@@ -63,7 +63,7 @@ output, and never decide what is valid.
 - `crates/cli` (binary `newo`) — commands for people, scripts and agents; `--json` everywhere.
 - `.claude/skills/newo/SKILL.md` — how agents use the CLI. Keep it in step with the CLI.
 - `site/` — newo.money: one static page in the app's look, no build step and no tracking. Its
-  screenshots are copies of `assets/screenshots`; the hero plays frames from `assets/hero.py`
+  link preview is a copy of `assets/social.png`; the hero plays frames from `assets/hero.py`
   (`site/story.js` times them, so keep the two in step).
 
 ## Running
