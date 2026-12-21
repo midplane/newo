@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>newo · household net worth for India, on your Mac</title>
-<meta name="description" content="newo tracks what an Indian household owns and owes, account by account, over time. A native Mac app and a command line tool. Your data stays on your Mac.">
+<title>newo · Net worth tracking for Indian households</title>
+<meta name="description" content="Track every account your household holds and see your net worth over time. A free, open source Mac app that keeps your data on your Mac.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111314" media="(prefers-color-scheme: dark)">
@@ -12,7 +12,7 @@
 <link rel="preload" href="fonts/hind-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <meta property="og:title" content="newo">
-<meta property="og:description" content="Household net worth for India, on your Mac. Your data stays on your Mac.">
+<meta property="og:description" content="Net worth tracking for Indian households. Free, open source and local to your Mac.">
 <meta property="og:image" content="https://newo.money/img/social.png">
 <meta property="og:url" content="https://newo.money/">
 <meta name="twitter:card" content="summary_large_image">
@@ -34,55 +34,55 @@
 <main>
 
 <section class="hero">
-  <h1>Your household's net worth,<br>account by account, over time.</h1>
-  <p class="lede">newo keeps what your family owns and owes: bank accounts, FDs, PPF, EPF, NPS, funds,
-    shares, gold, property, loans and cards. Record a balance now and then, and see one number: what
-    the household is worth today.</p>
+  <h1>Track your family's<br>net worth on your Mac.</h1>
+  <p class="lede">Add every account your household holds, from savings and fixed deposits to PPF, EPF,
+    NPS, mutual funds, stocks, gold, property and loans. Update balances when you like, and newo shows
+    your net worth today and how it has changed.</p>
   <div class="install-line">
     <code id="brew">brew install --cask midplane/tap/newo</code>
     <button type="button" class="copy" data-copy="brew">Copy</button>
   </div>
-  <p class="small">Free and open source. For Macs with Apple silicon, macOS 13 or later.</p>
+  <p class="small">Free and open source. Requires a Mac with Apple silicon and macOS 13 or later.</p>
 </section>
 
 <figure class="shot hero-shot">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="img/home-dark.png">
-    <img src="img/home-light.png" alt="newo showing a household's accounts, with the net worth at the top" width="1800" height="1520">
+    <img src="img/home-light.png" alt="newo showing a household's accounts and net worth" width="1800" height="1520">
   </picture>
-  <figcaption>A made-up household. Push <kbd>o</kbd> in the app to look around it.</figcaption>
+  <figcaption>Sample data. Press <kbd>o</kbd> in the app to explore it.</figcaption>
 </figure>
 
 <section class="features">
   <div>
-    <h2>One number, many views</h2>
-    <p>Tabs add up the household by asset class, by liquidity, by person and by account type.
-      Net worth over time shows how the number changed.</p>
+    <h2>See where your money is</h2>
+    <p>Break down your net worth by asset class, liquidity, family member or account type, and
+      chart it over time.</p>
   </div>
   <div>
-    <h2>A ledger, not a spreadsheet</h2>
-    <p>A correction never erases the balance it replaces. Every change can be undone, and every
-      correction stays visible.</p>
+    <h2>Undo any change</h2>
+    <p>newo keeps every balance you record. Corrections are added as new entries instead of
+      overwriting old ones, so you can undo anything.</p>
   </div>
   <div>
-    <h2>Statements, checked</h2>
-    <p>Import the CDSL e-CAS. newo reads the PDF on your Mac, keeps it, and refuses an import that
-      does not agree with the statement's own totals.</p>
+    <h2>Import CDSL statements</h2>
+    <p>Import your CDSL e-CAS. newo reads the PDF locally, files it, and rejects any import that
+      doesn't match the statement's totals.</p>
   </div>
   <div>
-    <h2>Insurance beside it</h2>
-    <p>Health, term life and motor policies, the cover of each person, and the renewals that are
-      due. Policies protect; they do not count in net worth.</p>
+    <h2>Track insurance</h2>
+    <p>Keep health, term life and motor policies next to your accounts. See each person's cover
+      and which policies renew in the next 30 days.</p>
   </div>
   <div>
-    <h2>Fast with the keyboard</h2>
-    <p>Single keys move, record and switch views. <kbd>⌘K</kbd> finds anything. <kbd>?</kbd> shows
-      every key.</p>
+    <h2>Built for the keyboard</h2>
+    <p>Every action has a shortcut. Press <kbd>⌘K</kbd> to search, or <kbd>?</kbd> to see every
+      key.</p>
   </div>
   <div>
-    <h2>A command line too</h2>
-    <p>The <code>newo</code> command reads and writes the same data, with <code>--json</code> for
-      scripts and AI agents.</p>
+    <h2>Scriptable</h2>
+    <p>The <code>newo</code> command line tool reads and writes the same data, with JSON output
+      for scripts and AI agents.</p>
   </div>
 </section>
 
@@ -119,33 +119,32 @@
 <section id="privacy" class="split">
   <h2>Your data stays on your Mac</h2>
   <div>
-    <p>newo has no server and no account. It makes no network calls, collects no analytics and
-      does not connect to your bank or broker.</p>
-    <p>Everything is in one SQLite file in your Library folder. Statement passwords stay in the
-      macOS keychain. newo backs up every day, can copy the backups to a second folder, and exports
-      everything as CSV whenever you want it.</p>
-    <p><a href="https://github.com/midplane/newo/blob/main/PRIVACY.md">Where newo keeps each item</a></p>
+    <p>newo has no servers and no accounts. It makes no network requests, collects no analytics
+      and never connects to your bank or broker.</p>
+    <p>Your data lives in a single SQLite file on your Mac, and statement passwords are stored in
+      the macOS keychain. newo backs up daily, and you can export everything to CSV at any time.</p>
+    <p><a href="https://github.com/midplane/newo/blob/main/PRIVACY.md">Read the privacy details</a></p>
   </div>
 </section>
 
 <section class="split">
-  <h2>Is it for you?</h2>
+  <h2>Who it's for</h2>
   <div class="fit">
     <div>
-      <h3>Yes, if you</h3>
+      <h3>newo is built for</h3>
       <ul>
-        <li>want to know your household's net worth and how it changes</li>
-        <li>update balances once a month or a quarter, and use a spreadsheet for it now</li>
-        <li>want the data on your own computer</li>
+        <li>Households that want one view of their net worth</li>
+        <li>People who update balances monthly or quarterly, often in a spreadsheet today</li>
+        <li>Anyone who wants their financial data stored locally</li>
       </ul>
     </div>
     <div>
-      <h3>No, if you want</h3>
+      <h3>newo doesn't do</h3>
       <ul>
-        <li>to track expenses or keep a budget</li>
-        <li>the gain on each investment</li>
-        <li>live prices or automatic bank sync</li>
-        <li>an app for Windows, Linux or a phone</li>
+        <li>Expense tracking or budgets</li>
+        <li>Investment returns or capital gains</li>
+        <li>Live prices or automatic bank sync</li>
+        <li>Windows, Linux or mobile</li>
       </ul>
     </div>
   </div>
@@ -154,19 +153,19 @@
 <section id="install" class="split">
   <h2>Install</h2>
   <div>
-    <p>With <a href="https://brew.sh">Homebrew</a>. This also installs Poppler, which newo uses to
-      read statements.</p>
+    <p>Install newo with <a href="https://brew.sh">Homebrew</a>. Poppler, which newo uses to read
+      statements, is installed automatically.</p>
     <div class="install-line">
       <code id="brew2">brew install --cask midplane/tap/newo</code>
       <button type="button" class="copy" data-copy="brew2">Copy</button>
     </div>
-    <p>newo is not signed by Apple, so macOS stops it the first time:</p>
+    <p>newo isn't signed by Apple, so macOS blocks it the first time you open it:</p>
     <ol>
       <li>Open newo, then click <b>Done</b> on the warning.</li>
       <li>Open <b>System Settings › Privacy &amp; Security</b>.</li>
       <li>Click <b>Open Anyway</b> beside the message about newo.</li>
     </ol>
-    <p>Do the same once for the <code>newo</code> command. To update, run
+    <p>Repeat this once for the <code>newo</code> command. To update, run
       <code>brew upgrade --cask newo</code>.</p>
   </div>
 </section>
