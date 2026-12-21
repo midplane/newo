@@ -15,7 +15,7 @@ rune-kit.workspace = true
 # `./install.sh` packs the Mac app with these.
 [package.metadata.rune.bundle]
 name = "newo"
-id = "dev.newo.desktop"
+id = "dev.midplane.newo"
 icon = "assets/icon.icns"
 category = "public.app-category.finance"
 formats = ["app"]

@@ -7,6 +7,7 @@
 - A sample household: push `o` to look around a made-up household. newo saves nothing in it.
   Push `o` again to go back to your data.
 - The chart names January by its year when it shows more than a year.
+- The app's ID is now `dev.midplane.newo`. macOS asks one more time before it opens the app.
 
 ## 0.1.0
 
