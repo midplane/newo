@@ -175,3 +175,38 @@ footer.bar { padding-left: 0; padding-right: 0; width: calc(100% - 48px); max-wi
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 footer.bar nav { flex-wrap: wrap; row-gap: 8px; column-gap: 20px; }
+
+/* The story under the hero: scrolling plays the app, one key at a time. The frames are the app's
+   own (assets/hero.py); story.js maps scroll to them. Without scripts it is one still. */
+.story { margin-bottom: 72px; }
+.story.playing { height: 640vh; margin-bottom: 24px; }
+.stage { display: flex; flex-direction: column; gap: 20px; }
+.playing .stage { position: sticky; top: 0; height: 100vh; height: 100svh; justify-content: center; padding: 16px 0; }
+.story-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px 16px; }
+.chapters { display: flex; flex-wrap: wrap; gap: 4px 20px; list-style: none; padding: 0; margin: 0; font-size: 15px; color: var(--muted); }
+.chapters li { transition: color 200ms; }
+.chapters li.on { color: var(--text); font-weight: 500; }
+.story .caps { display: flex; gap: 6px; margin: 0; min-height: 36px; }
+.chapter { grid-column: 1 / -1; margin: 0; font-size: 19px; color: var(--muted); min-height: 2.9em; }
+.chapter b { color: var(--text); font-weight: 600; }
+.caps kbd {
+  min-width: 34px;
+  padding: 6px 9px 4px;
+  text-align: center;
+  font: 500 15px Hind, system-ui, sans-serif;
+  color: var(--muted);
+  border-bottom-width: 2px;
+  border-radius: 7px;
+  transition: color 150ms, background-color 150ms;
+}
+.caps kbd.down { color: var(--text); background: var(--line); }
+.window { perspective: 1600px; }
+.window img { transform-origin: 50% 0; }
+.playing .window img { width: min(100%, calc((100svh - 190px) * 1800 / 1520)); margin: 0 auto; }
+.playing .window figcaption { text-align: center; }
+@media (max-width: 560px) {
+  .story-head { grid-template-columns: minmax(0, 1fr); }
+  .chapters { display: none; }
+  .story .caps { grid-row: 3; }
+  .chapter { font-size: 17px; min-height: 4.4em; }
+}
