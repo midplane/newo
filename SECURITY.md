@@ -4,8 +4,9 @@ newo keeps the financial records of a household. Please report security problems
 
 ## Report a problem
 
-Use [GitHub private vulnerability reporting](https://github.com/midplane/newo/security/advisories/new).
-Do not open a public issue for a security problem.
+Use [GitHub private vulnerability reporting](https://github.com/midplane/newo/security/advisories/new),
+or send an email to [security@newo.money](mailto:security@newo.money). Do not open a public issue
+for a security problem.
 
 Give:
 
